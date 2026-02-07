@@ -1,7 +1,9 @@
 import { LightningElement, api, track } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 
-/** TODO FOR THE CHALLENGE: import the state manager */
+// Import the state manager
+import { createContext } from '@lwc/state';
+import promotionStateManager from 'c/promotionStateManager';
 
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { CloseActionScreenEvent } from 'lightning/actions';
@@ -12,7 +14,8 @@ export default class PromotionCreationWizard extends NavigationMixin(LightningEl
 
     currentStep = 1;
 
-    /** TODO FOR THE CHALLENGE: initialize the state manager */
+    // Initialize the state manager
+    promotionState = createContext(promotionStateManager);
 
     @track isSaving = false;
 

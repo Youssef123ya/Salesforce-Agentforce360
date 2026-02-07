@@ -1,0 +1,5 @@
+// Query to get Asset IDs for Data Cloud telemetry ingestion
+// Run this in Developer Console or VS Code to get your Asset record IDs
+SELECT Id, Name, Status, Product2.Name, Account.Name 
+FROM Asset 
+LIMIT 10

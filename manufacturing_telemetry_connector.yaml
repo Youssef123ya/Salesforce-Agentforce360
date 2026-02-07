@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info:
+  title: Asset Telemetry Ingestion API
+  description: Schema for ingesting manufacturing asset telemetry data into Salesforce Data Cloud
+  version: 1.0.0
+
+components:
+  schemas:
+    AssetTelemetry:
+      type: object
+      properties:
+        event_id:
+          type: string
+          description: Unique identifier for the telemetry event
+        asset_salesforce_id:
+          type: string
+          description: Salesforce Asset record ID
+        engine_temp:
+          type: number
+          description: Engine temperature reading
+        fuel_consumption:
+          type: number
+          description: Fuel consumption rate
+        vibration_level:
+          type: number
+          description: Vibration level measurement
+        hydraulic_pressure:
+          type: number
+          description: Hydraulic pressure reading
+        timestamp:
+          type: string
+          format: date-time
+          description: Timestamp of the telemetry reading
+      required:
+        - event_id
+        - asset_salesforce_id
+        - timestamp
